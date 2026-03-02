@@ -1,0 +1,49 @@
+{
+  "campaigns": [
+    {
+      "campaign_id": "base-eth-usdc",
+      "protocol": "Open Pool",
+      "chain": "Base",
+      "lp_token_symbol": "ETH-USDC LP",
+      "reward_token_symbol": "OPN",
+      "lp_token_price_usd": "24.50",
+      "reward_token_price_usd": "1.80",
+      "base_apr": "22.00",
+      "platform_fee_bps": 200,
+      "estimated_il_bps": 150,
+      "lock_days": 14,
+      "minimum_principal_usd": "250",
+      "notes": "Example Base campaign with moderate APR and impermanent loss assumptions."
+    },
+    {
+      "campaign_id": "arbitrum-stable-usdc",
+      "protocol": "Stable Range",
+      "chain": "Arbitrum",
+      "lp_token_symbol": "USDC-USDT LP",
+      "reward_token_symbol": "SRG",
+      "lp_token_price_usd": "12.00",
+      "reward_token_price_usd": "0.90",
+      "base_apr": "14.50",
+      "platform_fee_bps": 150,
+      "estimated_il_bps": 25,
+      "lock_days": 7,
+      "minimum_principal_usd": "100",
+      "notes": "Stablecoin campaign with lower impermanent loss and lower reward volatility."
+    },
+    {
+      "campaign_id": "polygon-gov-usdc",
+      "protocol": "Gov Launch Pool",
+      "chain": "Polygon",
+      "lp_token_symbol": "GOV-USDC LP",
+      "reward_token_symbol": "GOV",
+      "lp_token_price_usd": "8.50",
+      "reward_token_price_usd": "2.10",
+      "base_apr": "31.00",
+      "platform_fee_bps": 250,
+      "estimated_il_bps": 350,
+      "lock_days": 30,
+      "minimum_principal_usd": "300",
+      "notes": "Higher-volatility governance mining campaign with larger IL assumptions."
+    }
+  ]
+}

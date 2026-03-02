@@ -1,0 +1,114 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: liquidity-mining-rewards-config
+data:
+  campaigns.json: |
+    {
+      "campaigns": [
+        {
+          "campaign_id": "base-eth-usdc",
+          "protocol": "Open Pool",
+          "chain": "Base",
+          "lp_token_symbol": "ETH-USDC LP",
+          "reward_token_symbol": "OPN",
+          "lp_token_price_usd": "24.50",
+          "reward_token_price_usd": "1.80",
+          "base_apr": "22.00",
+          "platform_fee_bps": 200,
+          "estimated_il_bps": 150,
+          "lock_days": 14,
+          "minimum_principal_usd": "250",
+          "notes": "Example Base campaign with moderate APR and impermanent loss assumptions."
+        },
+        {
+          "campaign_id": "arbitrum-stable-usdc",
+          "protocol": "Stable Range",
+          "chain": "Arbitrum",
+          "lp_token_symbol": "USDC-USDT LP",
+          "reward_token_symbol": "SRG",
+          "lp_token_price_usd": "12.00",
+          "reward_token_price_usd": "0.90",
+          "base_apr": "14.50",
+          "platform_fee_bps": 150,
+          "estimated_il_bps": 25,
+          "lock_days": 7,
+          "minimum_principal_usd": "100",
+          "notes": "Stablecoin campaign with lower impermanent loss and lower reward volatility."
+        },
+        {
+          "campaign_id": "polygon-gov-usdc",
+          "protocol": "Gov Launch Pool",
+          "chain": "Polygon",
+          "lp_token_symbol": "GOV-USDC LP",
+          "reward_token_symbol": "GOV",
+          "lp_token_price_usd": "8.50",
+          "reward_token_price_usd": "2.10",
+          "base_apr": "31.00",
+          "platform_fee_bps": 250,
+          "estimated_il_bps": 350,
+          "lock_days": 30,
+          "minimum_principal_usd": "300",
+          "notes": "Higher-volatility governance mining campaign with larger IL assumptions."
+        }
+      ]
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liquidity-mining-rewards
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: liquidity-mining-rewards
+  template:
+    metadata:
+      labels:
+        app: liquidity-mining-rewards
+    spec:
+      containers:
+        - name: app
+          image: sanjaysudagani/liquidity-mining-rewards:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: SERVICE_NAME
+              value: liquidity-mining-rewards
+            - name: APP_HOST
+              value: 0.0.0.0
+            - name: APP_PORT
+              value: "8000"
+            - name: LOG_LEVEL
+              value: INFO
+            - name: CAMPAIGN_CONFIG_PATH
+              value: /app/config/campaigns.json
+          volumeMounts:
+            - name: config
+              mountPath: /app/config
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+      volumes:
+        - name: config
+          configMap:
+            name: liquidity-mining-rewards-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: liquidity-mining-rewards
+spec:
+  selector:
+    app: liquidity-mining-rewards
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000

@@ -1,0 +1,16 @@
+.env
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.coverage
+htmlcov/
+logs/
+cache/
+out/
+broadcast/
+.DS_Store

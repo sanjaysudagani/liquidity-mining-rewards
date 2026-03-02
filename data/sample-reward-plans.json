@@ -1,0 +1,181 @@
+{
+  "service": "liquidity-mining-rewards",
+  "preview": {
+    "campaign": {
+      "campaign_id": "base-eth-usdc",
+      "protocol": "Open Pool",
+      "chain": "Base",
+      "lp_token_symbol": "ETH-USDC LP",
+      "reward_token_symbol": "OPN",
+      "lp_token_price_usd": 24.5,
+      "reward_token_price_usd": 1.8,
+      "base_apr": 22.0,
+      "platform_fee_bps": 200,
+      "estimated_il_bps": 150,
+      "lock_days": 14,
+      "minimum_principal_usd": 250.0,
+      "notes": "Example Base campaign with moderate APR and impermanent loss assumptions."
+    },
+    "principal_usd": 5000.0,
+    "lp_tokens": 204.08163265306123,
+    "days": 90,
+    "compound_frequency": "weekly",
+    "effective_apy_percent": 24.549859026516284,
+    "gross_reward_usd": 278.1204451311445,
+    "platform_fee_usd": 5.562408902622891,
+    "impermanent_loss_usd": 75.0,
+    "net_reward_usd": 197.55803622852164,
+    "net_reward_tokens": 109.7544645714009,
+    "ending_position_usd": 5197.558036228522,
+    "position_status": "matured",
+    "days_until_unlock": 0,
+    "assumptions": {
+      "platform_fee_bps": 200,
+      "estimated_il_bps": 150,
+      "reward_token_price_usd": 1.8
+    }
+  },
+  "comparison": {
+    "principal_usd": 5000.0,
+    "days": 120,
+    "compound_frequency": "weekly",
+    "ranked_results": [
+      {
+        "campaign": {
+          "campaign_id": "polygon-gov-usdc",
+          "protocol": "Gov Launch Pool",
+          "chain": "Polygon",
+          "lp_token_symbol": "GOV-USDC LP",
+          "reward_token_symbol": "GOV",
+          "lp_token_price_usd": 8.5,
+          "reward_token_price_usd": 2.1,
+          "base_apr": 31.0,
+          "platform_fee_bps": 250,
+          "estimated_il_bps": 350,
+          "lock_days": 30,
+          "minimum_principal_usd": 300.0,
+          "notes": "Higher-volatility governance mining campaign with larger IL assumptions."
+        },
+        "principal_usd": 5000.0,
+        "lp_tokens": 588.2352941176471,
+        "days": 120,
+        "compound_frequency": "weekly",
+        "effective_apy_percent": 36.21708190349314,
+        "gross_reward_usd": 534.7872555005523,
+        "platform_fee_usd": 13.369681387513808,
+        "impermanent_loss_usd": 175.0,
+        "net_reward_usd": 346.4175741130385,
+        "net_reward_tokens": 164.9607495776374,
+        "ending_position_usd": 5346.417574113038,
+        "position_status": "matured",
+        "days_until_unlock": 0,
+        "assumptions": {
+          "platform_fee_bps": 250,
+          "estimated_il_bps": 350,
+          "reward_token_price_usd": 2.1
+        }
+      },
+      {
+        "campaign": {
+          "campaign_id": "base-eth-usdc",
+          "protocol": "Open Pool",
+          "chain": "Base",
+          "lp_token_symbol": "ETH-USDC LP",
+          "reward_token_symbol": "OPN",
+          "lp_token_price_usd": 24.5,
+          "reward_token_price_usd": 1.8,
+          "base_apr": 22.0,
+          "platform_fee_bps": 200,
+          "estimated_il_bps": 150,
+          "lock_days": 14,
+          "minimum_principal_usd": 250.0,
+          "notes": "Example Base campaign with moderate APR and impermanent loss assumptions."
+        },
+        "principal_usd": 5000.0,
+        "lp_tokens": 204.08163265306123,
+        "days": 120,
+        "compound_frequency": "weekly",
+        "effective_apy_percent": 24.549859026516284,
+        "gross_reward_usd": 374.2235436251061,
+        "platform_fee_usd": 7.484470872502122,
+        "impermanent_loss_usd": 75.0,
+        "net_reward_usd": 291.739072752604,
+        "net_reward_tokens": 162.07726264033556,
+        "ending_position_usd": 5291.739072752604,
+        "position_status": "matured",
+        "days_until_unlock": 0,
+        "assumptions": {
+          "platform_fee_bps": 200,
+          "estimated_il_bps": 150,
+          "reward_token_price_usd": 1.8
+        }
+      },
+      {
+        "campaign": {
+          "campaign_id": "arbitrum-stable-usdc",
+          "protocol": "Stable Range",
+          "chain": "Arbitrum",
+          "lp_token_symbol": "USDC-USDT LP",
+          "reward_token_symbol": "SRG",
+          "lp_token_price_usd": 12.0,
+          "reward_token_price_usd": 0.9,
+          "base_apr": 14.5,
+          "platform_fee_bps": 150,
+          "estimated_il_bps": 25,
+          "lock_days": 7,
+          "minimum_principal_usd": 100.0,
+          "notes": "Stablecoin campaign with lower impermanent loss and lower reward volatility."
+        },
+        "principal_usd": 5000.0,
+        "lp_tokens": 416.6666666666667,
+        "days": 120,
+        "compound_frequency": "weekly",
+        "effective_apy_percent": 15.580631839376135,
+        "gross_reward_usd": 243.78100468695135,
+        "platform_fee_usd": 3.6567150703042706,
+        "impermanent_loss_usd": 12.5,
+        "net_reward_usd": 227.6242896166471,
+        "net_reward_tokens": 252.9158773518301,
+        "ending_position_usd": 5227.624289616647,
+        "position_status": "matured",
+        "days_until_unlock": 0,
+        "assumptions": {
+          "platform_fee_bps": 150,
+          "estimated_il_bps": 25,
+          "reward_token_price_usd": 0.9
+        }
+      }
+    ],
+    "best_campaign_id": "polygon-gov-usdc"
+  },
+  "budget": {
+    "campaign": {
+      "campaign_id": "base-eth-usdc",
+      "protocol": "Open Pool",
+      "chain": "Base",
+      "lp_token_symbol": "ETH-USDC LP",
+      "reward_token_symbol": "OPN",
+      "lp_token_price_usd": 24.5,
+      "reward_token_price_usd": 1.8,
+      "base_apr": 22.0,
+      "platform_fee_bps": 200,
+      "estimated_il_bps": 150,
+      "lock_days": 14,
+      "minimum_principal_usd": 250.0,
+      "notes": "Example Base campaign with moderate APR and impermanent loss assumptions."
+    },
+    "reward_budget_tokens": 75000.0,
+    "reward_budget_usd": 135000.0,
+    "days": 90,
+    "expected_tvl_usd": 1500000.0,
+    "annualized_apr_percent": 36.5,
+    "net_apr_after_fees_percent": 35.77,
+    "daily_reward_tokens": 833.3333333333334,
+    "reward_tokens_per_1000_usd": 50.0,
+    "recommended_operational_checks": [
+      "Track daily TVL changes against the emission budget.",
+      "Review LP token price drift and impermanent loss assumptions weekly.",
+      "Alert on reward token price volatility before changing emissions."
+    ]
+  }
+}
